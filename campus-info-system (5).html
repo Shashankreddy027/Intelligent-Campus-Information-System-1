@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRDU Smart Campus</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: backgroundFlow 20s ease infinite;
+            color: #fff;
+        }
+
+        @keyframes backgroundFlow {
+            0%, 100% { background: linear-gradient(45deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%); }
+            25% { background: linear-gradient(45deg, #533483 0%, #0f0f23 25%, #1a1a2e 50%, #16213e 75%, #0f3460 100%); }
+            50% { background: linear-gradient(45deg, #0f3460 0%, #533483 25%, #0f0f23 50%, #1a1a2e 75%, #16213e 100%); }
+            75% { background: linear-gradient(45deg, #16213e 0%, #0f3460 25%, #533483 50%, #0f0f23 75%, #1a1a2e 100%); }
+        }
+
+        .main-container {
+            width: 95%;
+            max-width: 1400px;
+            height: 95vh;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .logo-icon i {
+            font-size: 24px;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 2px;
+            font-weight: 300;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 12px 45px 12px 20px;
+            color: white;
+            font-size: 16px;
+            width: 350px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .user-info span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: rgba(255, 255, 255, 0.03);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 0;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 35px;
+            padding: 0 25px;
+        }
+
+        .nav-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: width 0.4s ease;
+            border-radius: 15px;
+        }
+
+        .nav-item:hover::before {
+            width: 100%;
+        }
+
+        .nav-item:hover {
+            transform: translateX(8px);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-item i {
+            font-size: 18px;
+            margin-right: 15px;
+            width: 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-item span {
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 80px 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-title {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .welcome-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 50px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .action-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .action-card:hover::before {
+            opacity: 1;
+        }
+
+        .action-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-icon i {
+            font-size: 24px;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-description {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .message {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+            animation: messageSlide 0.5s ease;
+            max-width: 100%;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 20px;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        }
+
+        .message.bot .message-avatar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 18px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            line-height: 1.6;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border-bottom-right-radius: 8px;
+        }
+
+        .message.bot .message-content {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+            border-bottom-left-radius: 8px;
+        }
+
+        .chat-input-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 15px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .message-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-size: 16px;
+            margin: 0 15px;
+        }
+
+        .message-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .input-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .voice-btn, .send-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .voice-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .voice-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .info-panel {
+            display: none;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .info-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-card h3 i {
+            margin-right: 12px;
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-item span:last-child {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .typing-dots {
+            display: flex;
+            align-items: center;
+            margin-left: 65px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 0 3px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1.2); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -320px;
+                top: 0;
+                height: 100%;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.mobile-open {
+                left: 0;
+            }
+
+            .search-input {
+                width: 200px;
+            }
+
+            .header-actions {
+                gap: 10px;
+            }
+
+            .logo-text h1 {
+                font-size: 24px;
+            }
+
+            .quick-actions-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <div class="logo-section">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>MRDU</h1>
+                    <p>Smart Campus Assistant</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search anything on campus..." id="globalSearch">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">S</div>
+                    <div class="user-info">
+                        <span>Student Portal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar" id="sidebar">
+                <div class="nav-section">
+                    <div class="nav-title">Assistant</div>
+                    <div class="nav-item active" data-section="chat">
+                        <i class="fas fa-robot"></i>
+                        <span>MRDU Assistant</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-title">Campus Info</div>
+                    <div class="nav-item" data-section="academic">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Academic Calendar</span>
+                    </div>
+                    <div class="nav-item" data-section="facilities">
+                        <i class="fas fa-building"></i>
+                        <span>Campus Facilities</span>
+                    </div>
+                    <div class="nav-item" data-section="events">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Events & Activities</span>
+                    </div>
+                    <div class="nav-item" data-section="dining">
+                        <i class="fas fa-utensils"></i>
+                        <span>Dining Services</span>
+                    </div>
+                    <div class="nav-item" data-section="library">
+                        <i class="fas fa-book-open"></i>
+                        <span>Library Hub</span>
+                    </div>
+                    <div class="nav-item" data-section="admin">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Student Services</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div id="chat-section" class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="welcome-section">
+                            <h1 class="welcome-title">Welcome to MRDU Smart Campus!</h1>
+                            <p class="welcome-subtitle">Your AI-powered companion for seamless campus navigation and instant assistance</p>
+                            
+                            <div class="quick-actions-grid">
+                                <div class="action-card" onclick="sendQuickMessage('What dining options are available today?')">
+                                    <div class="card-icon">
+                                        <i class="fas fa-utensils"></i>
+                                    </div>
+                                    <h3 class="card-title">Dining Services</h3>
+                                    <p class="card-description">Explore meal options, dining hours, and campus restaurants</p>
+                                </div>
+                                <div class="action-card" onclick="sendQuickMessage('Show me upcoming campus events')">
+                                    <div class="card-icon">
+                                        <i class="fas fa-calendar-star"></i>
+                                    </div>
+                                    <h3 class="card-title">Campus Events</h3>
+                                    <p class="card-description">Stay updated with exciting events and activities</p>
+                                </div>
+                                <div class="action-card" onclick="sendQuickMessage('How can I access library resources?')">
+                                    <div class="card-icon">
+                                        <i class="fas fa-book-reader"></i>
+                                    </div>
+                                    <h3 class="card-title">Library Resources</h3>
+                                    <p class="card-description">Access digital resources and book study spaces</p>
+                                </div>
+                                <div class="action-card" onclick="sendQuickMessage('Where can I find academic support?')">
+                                    <div class="card-icon">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <h3 class="card-title">Academic Support</h3>
+                                    <p class="card-description">Get help with courses and academic guidance</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="typing-indicator" id="typingIndicator">
+                            <div class="typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="input-wrapper">
+                            <div class="input-actions">
+                                <button class="voice-btn" id="voiceBtn">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <input type="text" class="message-input" id="messageInput" placeholder="Ask me anything about MRDU campus...">
+                            <button class="send-btn" id="sendBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Panels -->
+                <div id="academic-section" class="info-panel">
+                    <h2 class="panel-title">Academic Calendar</h2>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3><i class="fas fa-calendar-week"></i>Current Semester</h3>
+                            <div class="schedule-item">
+                                <span>Fall 2024 Semester</span>
+                                <span>Active</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Classes Begin</span>
+                                <span>August 26, 2024</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Mid-term Exams</span>
+                                <span>October 14-18, 2024</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Final Exams</span>
+                                <span>December 9-13, 2024</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-clock"></i>Class Schedule</h3>
+                            <div class="schedule-item">
+                                <span>Morning Session</span>
+                                <span>8:00 - 11:30 AM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Afternoon Session</span>
+                                <span>12:30 - 4:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Evening Session</span>
+                                <span>4:30 - 8:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Break Time</span>
+                                <span>11:30 AM - 12:30 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="facilities-section" class="info-panel">
+                    <h2 class="panel-title">Campus Facilities</h2>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3><i class="fas fa-dumbbell"></i>Fitness Center</h3>
+                            <div class="schedule-item">
+                                <span>Monday - Friday</span>
+                                <span>6:00 AM - 10:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Saturday - Sunday</span>
+                                <span>8:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Special Programs</span>
+                                <span>Yoga, Aerobics, Swimming</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-laptop-code"></i>Computer Labs</h3>
+                            <div class="schedule-item">
+                                <span>Access Hours</span>
+                                <span>24/7 with Student ID</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Tech Support</span>
+                                <span>Mon-Fri 9AM-6PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Printing Services</span>
+                                <span>Available 24/7</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-car"></i>Transportation</h3>
+                            <div class="schedule-item">
+                                <span>Campus Shuttle</span>
+                                <span>Every 15 minutes</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Parking Fee</span>
+                                <span>₹2000/semester</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Bike Rental</span>
+                                <span>₹50/day</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="events-section" class="info-panel">
+                    <h2 class="panel-title">Events & Activities</h2>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3><i class="fas fa-music"></i>This Week</h3>
+                            <div class="schedule-item">
+                                <span>Cultural Night</span>
+                                <span>Friday 7:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Tech Symposium</span>
+                                <span>Wednesday 10AM-4PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Movie Screening</span>
+                                <span>Saturday 8:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-trophy"></i>Sports Events</h3>
+                            <div class="schedule-item">
+                                <span>Cricket Tournament</span>
+                                <span>This Weekend</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Football Match</span>
+                                <span>Tuesday 5:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dining-section" class="info-panel">
+                    <h2 class="panel-title">Dining Services</h2>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3><i class="fas fa-utensils"></i>Main Cafeteria</h3>
+                            <div class="schedule-item">
+                                <span>Breakfast</span>
+                                <span>7:00 - 10:00 AM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Lunch</span>
+                                <span>12:00 - 3:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Dinner</span>
+                                <span>6:00 - 10:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-coffee"></i>Food Courts</h3>
+                            <div class="schedule-item">
+                                <span>Café Connect</span>
+                                <span>8AM - 8PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Quick Bites</span>
+                                <span>24/7</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Juice Bar</span>
+                                <span>7AM - 9PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="library-section" class="info-panel">
+                    <h2 class="panel-title">Library Hub</h2>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3><i class="fas fa-book-open"></i>Library Hours</h3>
+                            <div class="schedule-item">
+                                <span>Monday - Friday</span>
+                                <span>7:00 AM - 11:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Saturday</span>
+                                <span>9:00 AM - 9:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Sunday</span>
+                                <span>10:00 AM - 8:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-laptop"></i>Digital Resources</h3>
+                            <div class="schedule-item">
+                                <span>E-Books</span>
+                                <span>75,000+ titles</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Research Databases</span>
+                                <span>24/7 Access</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Study Rooms</span>
+                                <span>Book online</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="admin-section" class="info-panel">
+                    <h2 class="panel-title">Student Services</h2>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3><i class="fas fa-user-graduate"></i>Academic Office</h3>
+                            <div class="schedule-item">
+                                <span>Office Hours</span>
+                                <span>Mon-Fri 9AM-5PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Registration</span>
+                                <span>Online portal 24/7</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Transcripts</span>
+                                <span>3-5 business days</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-rupee-sign"></i>Financial Aid</h3>
+                            <div class="schedule-item">
+                                <span>Scholarship Deadline</span>
+                                <span>March 15, 2025</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Fee Payment</span>
+                                <span>Online/Offline</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>EMI Options</span>
+                                <span>Available</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-medkit"></i>Health Services</h3>
+                            <div class="schedule-item">
+                                <span>Medical Center</span>
+                                <span>Mon-Fri 8AM-6PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Counseling</span>
+                                <span>By appointment</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Emergency</span>
+                                <span>Call 108 or Security</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced AI Knowledge Base for MRDU
+        const mrdvKnowledgeBase = {
+            greetings: {
+                keywords: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'namaste'],
+                responses: [
+                    "Hello! Welcome to MRDU Smart Campus. I'm your AI assistant here to help with all campus-related queries. How can I assist you today?",
+                    "Hi there! I'm the MRDU Smart Campus Assistant. Whether you need info about dining, classes, events, or facilities - I'm here to help!",
+                    "Namaste! Welcome to Manav Rachna Digital University. I can help you navigate campus life seamlessly. What would you like to know?"
+                ]
+            },
+            dining: {
+                keywords: ['food', 'eat', 'dining', 'cafeteria', 'restaurant', 'meal', 'lunch', 'dinner', 'breakfast', 'hungry', 'canteen'],
+                responses: [
+                    "🍽️ Our main cafeteria serves breakfast (7-10 AM), lunch (12-3 PM), and dinner (6-10 PM). We also have 24/7 Quick Bites for late-night snacks!",
+                    "🥤 Café Connect is open 8 AM-8 PM with fresh coffee, snacks, and light meals. The Juice Bar operates 7 AM-9 PM with healthy smoothies and juices.",
+                    "🍕 Today's special includes North Indian, South Indian, Chinese, and Continental cuisines. All dietary preferences including vegan and Jain food are available!"
+                ]
+            },
+            library: {
+                keywords: ['library', 'book', 'study', 'research', 'reading', 'database', 'e-book', 'journal'],
+                responses: [
+                    "📚 The MRDU Library is open Mon-Fri 7 AM-11 PM, Saturday 9 AM-9 PM, and Sunday 10 AM-8 PM. We have over 75,000 e-books and numerous research databases!",
+                    "💻 You can access our digital resources 24/7 from anywhere on campus. Study rooms can be booked online through the library portal.",
+                    "🔍 Our research databases include IEEE, ACM, Springer, and many more. Librarians are available for research assistance during working hours."
+                ]
+            },
+            events: {
+                keywords: ['event', 'activity', 'fest', 'cultural', 'sports', 'competition', 'club', 'society', 'happening'],
+                responses: [
+                    "🎭 This week we have Cultural Night on Friday 7 PM, Tech Symposium on Wednesday 10 AM-4 PM, and Movie Screening Saturday 8 PM!",
+                    "🏆 Sports events include Cricket Tournament this weekend and Football Match on Tuesday 5 PM. Registration is open on the student portal!",
+                    "🎪 MRDU hosts over 100+ events annually including technical fests, cultural programs, sports tournaments, and guest lectures from industry experts."
+                ]
+            },
+            academic: {
+                keywords: ['class', 'course', 'exam', 'timetable', 'schedule', 'semester', 'grade', 'professor', 'assignment'],
+                responses: [
+                    "📅 Fall 2024 semester is currently active. Mid-term exams are October 14-18, and finals are December 9-13, 2024.",
+                    "⏰ Classes run in three sessions: Morning (8-11:30 AM), Afternoon (12:30-4 PM), and Evening (4:30-8 PM) with breaks between sessions.",
+                    "📊 You can check your grades, attendance, and assignments on the MRDU student portal. Academic support is available at the Academic Office."
+                ]
+            },
+            facilities: {
+                keywords: ['gym', 'fitness', 'pool', 'computer', 'lab', 'parking', 'transport', 'shuttle', 'wifi'],
+                responses: [
+                    "🏋️ Our Fitness Center is open Mon-Fri 6 AM-10 PM, weekends 8 AM-8 PM. Facilities include gym, swimming pool, yoga, and aerobics classes!",
+                    "💻 Computer labs are accessible 24/7 with student ID. High-speed WiFi covers the entire campus. Tech support available Mon-Fri 9 AM-6 PM.",
+                    "🚌 Campus shuttle runs every 15 minutes. Parking permits are ₹2000/semester. Bike rentals available for ₹50/day."
+                ]
+            },
+            admission: {
+                keywords: ['admission', 'fee', 'payment', 'scholarship', 'financial aid', 'emi', 'cost'],
+                responses: [
+                    "💰 Fee payment can be made online or offline. EMI options are available. Visit the Financial Aid office for scholarship information.",
+                    "🎓 Scholarship applications deadline is March 15, 2025. Merit-based and need-based scholarships are available for eligible students.",
+                    "📋 For admission queries, visit the Admission Office Mon-Fri 9 AM-5 PM or check our website for detailed information."
+                ]
+            },
+            health: {
+                keywords: ['health', 'medical', 'doctor', 'counseling', 'emergency', 'sick', 'medicine'],
+                responses: [
+                    "🏥 Medical Center is open Mon-Fri 8 AM-6 PM with qualified doctors and nurses. Basic medications are available on campus.",
+                    "🧠 Counseling services are available by appointment. Mental health support and stress management programs are conducted regularly.",
+                    "🚨 For emergencies, call 108 or contact Campus Security immediately. First aid stations are located in all major buildings."
+                ]
+            },
+            technology: {
+                keywords: ['wifi', 'internet', 'password', 'portal', 'app', 'login', 'technical', 'it support'],
+                responses: [
+                    "📶 Campus WiFi network is 'MRDU-Campus'. Use your student credentials to connect. High-speed internet is available throughout campus.",
+                    "💻 Student portal provides access to grades, attendance, fee payment, and course materials. Download the MRDU app for mobile access.",
+                    "🔧 IT Support is available Mon-Fri 9 AM-6 PM at the Computer Center. For urgent issues, call the IT helpdesk."
+                ]
+            },
+            location: {
+                keywords: ['where', 'location', 'direction', 'map', 'building', 'room', 'address'],
+                responses: [
+                    "🗺️ Interactive campus maps are available at information kiosks and on the MRDU mobile app with GPS navigation.",
+                    "📍 Main landmarks: Academic Block (center), Library (north), Cafeteria (south), Sports Complex (east), and Hostels (west).",
+                    "🏢 Room numbers follow the format: Building-Floor-Room (e.g., AB-2-205 means Academic Block, 2nd Floor, Room 205)."
+                ]
+            }
+        };
+
+        // DOM Elements
+        const sidebar = document.getElementById('sidebar');
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const globalSearch = document.getElementById('globalSearch');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+        // Navigation elements
+        const navItems = document.querySelectorAll('.nav-item');
+        const contentSections = document.querySelectorAll('.chat-container, .info-panel');
+
+        // Conversation context and state
+        let conversationHistory = [];
+        let isVoiceRecording = false;
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            displayWelcomeMessage();
+        });
+
+        function initializeApp() {
+            // Add initial fade-in animation
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                document.body.style.transition = 'opacity 0.5s ease';
+            }, 100);
+        }
+
+        function setupEventListeners() {
+            // Navigation
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    switchSection(this.dataset.section);
+                    updateActiveNav(this);
+                });
+            });
+
+            // Chat input
+            sendBtn.addEventListener('click', sendMessage);
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Voice input
+            voiceBtn.addEventListener('click', toggleVoiceInput);
+
+            // Global search
+            globalSearch.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleGlobalSearch(this.value);
+                }
+            });
+
+            // Mobile menu
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            }
+
+            // Click outside to close mobile menu
+            document.addEventListener('click', function(e) {
+                if (!sidebar.contains(e.target) && !mobileMenuBtn?.contains(e.target)) {
+                    sidebar.classList.remove('mobile-open');
+                }
+            });
+
+            // Responsive handling
+            window.addEventListener('resize', handleResponsive);
+            handleResponsive();
+        }
+
+        function switchSection(sectionName) {
+            // Hide all sections
+            contentSections.forEach(section => {
+                section.style.display = 'none';
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            if (sectionName === 'chat') {
+                document.getElementById('chat-section').style.display = 'flex';
+            } else {
+                const targetSection = document.getElementById(sectionName + '-section');
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    targetSection.classList.add('active');
+                }
+            }
+
+            // Close mobile menu after selection
+            sidebar.classList.remove('mobile-open');
+        }
+
+        function updateActiveNav(activeItem) {
+            navItems.forEach(item => item.classList.remove('active'));
+            activeItem.classList.add('active');
+        }
+
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            // Clear welcome section on first message
+            clearWelcomeSection();
+
+            // Add user message
+            addMessage('user', message);
+            messageInput.value = '';
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Process message after realistic delay
+            setTimeout(() => {
+                const response = processMessage(message);
+                hideTypingIndicator();
+                addMessage('bot', response);
+            }, 1000 + Math.random() * 1500);
+        }
+
+        function sendQuickMessage(message) {
+            // Switch to chat section
+            switchSection('chat');
+            updateActiveNav(document.querySelector('[data-section="chat"]'));
+
+            // Clear welcome section
+            clearWelcomeSection();
+
+            // Send message
+            addMessage('user', message);
+            showTypingIndicator();
+
+            setTimeout(() => {
+                const response = processMessage(message);
+                hideTypingIndicator();
+                addMessage('bot', response);
+            }, 1500);
+        }
+
+        function processMessage(message) {
+            const lowerMessage = message.toLowerCase();
+            conversationHistory.push({ type: 'user', content: message, timestamp: Date.now() });
+
+            // Enhanced context-aware processing
+            let response = findBestResponse(lowerMessage);
+            
+            conversationHistory.push({ type: 'bot', content: response, timestamp: Date.now() });
+            
+            // Keep conversation history manageable
+            if (conversationHistory.length > 20) {
+                conversationHistory = conversationHistory.slice(-20);
+            }
+
+            return response;
+        }
+
+        function findBestResponse(message) {
+            let bestMatch = null;
+            let maxScore = 0;
+
+            // Check each knowledge category
+            for (const [category, data] of Object.entries(mrdvKnowledgeBase)) {
+                let score = 0;
+                
+                data.keywords.forEach(keyword => {
+                    if (message.includes(keyword)) {
+                        score += keyword.length; // Longer keywords get higher score
+                    }
+                });
+
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestMatch = category;
+                }
+            }
+
+            if (bestMatch && maxScore > 0) {
+                const responses = mrdvKnowledgeBase[bestMatch].responses;
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+
+            // Fallback responses for unmatched queries
+            const fallbackResponses = [
+                "I'd be happy to help! Could you please be more specific about what you're looking for? I can assist with dining, library, events, academics, facilities, and more.",
+                "That's an interesting question! For detailed information, you might want to check the specific section in our navigation menu, or ask me about dining, events, library services, or campus facilities.",
+                "I'm here to help with all things MRDU! Try asking about specific topics like 'dining hours', 'upcoming events', 'library resources', or 'campus facilities'.",
+                "Let me help you find what you're looking for! I have information about academics, dining services, campus events, library resources, facilities, and student services. What interests you most?"
+            ];
+
+            return fallbackResponses[Math.floor(Math.random() * fallbackResponses.length)];
+        }
+
+        function addMessage(type, content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = type === 'user' ? 'S' : 'M';
+
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.innerHTML = content; // Allow HTML for emojis
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(messageContent);
+
+            // Insert before typing indicator
+            chatMessages.insertBefore(messageDiv, typingIndicator);
+            
+            // Scroll to bottom smoothly
+            scrollToBottom();
+        }
+
+        function clearWelcomeSection() {
+            const welcomeSection = document.querySelector('.welcome-section');
+            if (welcomeSection) {
+                welcomeSection.style.opacity = '0';
+                welcomeSection.style.transform = 'translateY(-30px)';
+                setTimeout(() => {
+                    welcomeSection.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        function showTypingIndicator() {
+            typingIndicator.style.display = 'flex';
+            scrollToBottom();
+        }
+
+        function hideTypingIndicator() {
+            typingIndicator.style.display = 'none';
+        }
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function displayWelcomeMessage() {
+            setTimeout(() => {
+                if (conversationHistory.length === 0) {
+                    addMessage('bot', "👋 Hello! I'm your MRDU Smart Campus Assistant. I'm here to help you with all aspects of campus life - from dining and events to academics and facilities. How can I assist you today?");
+                }
+            }, 2000);
+        }
+
+        function handleGlobalSearch(query) {
+            if (!query.trim()) return;
+
+            // Switch to chat and process as message
+            switchSection('chat');
+            updateActiveNav(document.querySelector('[data-section="chat"]'));
+            
+            const searchMessage = `I'm looking for information about: ${query}`;
+            sendQuickMessage(searchMessage);
+            
+            // Clear search input
+            globalSearch.value = '';
+        }
+
+        function toggleVoiceInput() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                addMessage('bot', "Sorry, voice input is not supported in your browser. Please type your message instead.");
+                return;
+            }
+
+            if (isVoiceRecording) {
+                stopVoiceRecording();
+                return;
+            }
+
+            startVoiceRecording();
+        }
+
+        function startVoiceRecording() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            isVoiceRecording = true;
+            voiceBtn.innerHTML = '<i class="fas fa-stop"></i>';
+            voiceBtn.style.background = 'linear-gradient(135deg, #ff6b6b, #ee5a52)';
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                messageInput.value = transcript;
+                stopVoiceRecording();
+            };
+
+            recognition.onerror = function() {
+                addMessage('bot', "Sorry, I couldn't understand that. Please try again or type your message.");
+                stopVoiceRecording();
+            };
+
+            recognition.onend = function() {
+                stopVoiceRecording();
+            };
+
+            recognition.start();
+        }
+
+        function stopVoiceRecording() {
+            isVoiceRecording = false;
+            voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+            voiceBtn.style.background = 'rgba(255, 255, 255, 0.1)';
+        }
+
+        function toggleMobileMenu() {
+            sidebar.classList.toggle('mobile-open');
+        }
+
+        function handleResponsive() {
+            if (window.innerWidth <= 768) {
+                // Mobile adjustments
+                sidebar.classList.remove('mobile-open');
+            }
+        }
+
+        // Enhanced interactions and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add ripple effects to buttons
+            addRippleEffects();
+            
+            // Add hover animations to cards
+            addCardAnimations();
+            
+            // Initialize smooth scrolling
+            initSmoothScrolling();
+        });
+
+        function addRippleEffects() {
+            const buttons = document.querySelectorAll('.send-btn, .voice-btn, .search-btn, .action-card, .nav-item');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', createRipple);
+            });
+        }
+
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const ripple = document.createElement('span');
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple-effect');
+
+            button.style.position = 'relative';
+            button.style.overflow = 'hidden';
+            button.appendChild(ripple);
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+
+        function addCardAnimations() {
+            const cards = document.querySelectorAll('.action-card, .info-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        }
+
+        function initSmoothScrolling() {
+            // Smooth scrolling for chat messages
+            chatMessages.style.scrollBehavior = 'smooth';
+        }
+
+        // Add CSS for ripple effects
+        const rippleCSS = `
+            .ripple-effect {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.6);
+                transform: scale(0);
+                animation: ripple-animation 0.6s linear;
+                pointer-events: none;
+            }
+            
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+
+        const style = document.createElement('style');
+        style.textContent = rippleCSS;
+        document.head.appendChild(style);
+
+        // Auto-suggestions for quick responses
+        const quickSuggestions = [
+            "What's happening on campus today?",
+            "Show me dining options",
+            "Library hours and resources",
+            "Upcoming events this week",
+            "Campus facilities and services",
+            "Academic support and help"
+        ];
+
+        // Smart contextual responses based on time
+        function getTimeBasedResponse() {
+            const hour = new Date().getHours();
+            
+            if (hour < 12) {
+                return "Good morning! How can I help you start your day at MRDU?";
+            } else if (hour < 17) {
+                return "Good afternoon! What can I help you with today?";
+            } else {
+                return "Good evening! How can I assist you this evening?";
+            }
+        }
+
+        // Performance optimizations
+        function optimizePerformance() {
+            // Lazy load non-essential content
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.action-card, .info-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Initialize performance optimizations
+        document.addEventListener('DOMContentLoaded', optimizePerformance);
+    </script>
+</body>
+</html>
